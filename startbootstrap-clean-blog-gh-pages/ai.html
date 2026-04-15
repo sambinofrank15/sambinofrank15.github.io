@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>30-Day Cold Shower Challenge - Sam Frank</title>
+    <!-- Font Awesome -->
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <!-- Google Fonts (matching theme) -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+    <!-- Bootstrap (this is a professional page) -->
+    <link href="css/styles.css" rel="stylesheet" />
+ 
+    <style>
+        /* ── App-specific styles ─────────────────────── */
+        body { background: #f8f9fa; }
+ 
+        .app-hero {
+            background: linear-gradient(135deg, #0d2b45 0%, #1a5276 60%, #2471a3 100%);
+            color: white;
+            padding: 60px 20px 40px;
+            text-align: center;
+        }
+        .app-hero h1 { font-family: 'Lora', serif; font-size: 2.4rem; margin-bottom: 10px; }
+        .app-hero p { color: rgba(255,255,255,0.75); font-size: 1.05rem; }
+ 
+        .app-wrapper {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 32px 20px 60px;
+        }
+ 
+        /* Progress */
+        .progress-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+            margin-bottom: 20px;
+        }
+        .progress-card h5 { font-family: 'Lora', serif; margin-bottom: 14px; color: #0d2b45; }
+        .stats-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+        .stat-chip {
+            background: #eaf6fd;
+            border: 1px solid #b8d9ef;
+            border-radius: 100px;
+            padding: 6px 16px;
+            font-size: 0.88rem;
+            color: #1a5276;
+            font-weight: 600;
+        }
+        .stat-chip span { color: #0d2b45; font-weight: 700; }
+        .custom-progress { height: 10px; border-radius: 100px; background: #dee2e6; overflow: hidden; }
+        .custom-progress-fill {
+            height: 100%;
+            border-radius: 100px;
+            background: linear-gradient(90deg, #5dade2, #27ae60);
+            transition: width 0.5s ease;
+        }
+        .progress-labels { display: flex; justify-content: space-between; font-size: 0.82rem; color: #888; margin-top: 5px; }
+ 
+        /* Calendar */
+        .calendar-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+            margin-bottom: 20px;
+        }
+        .calendar-card h5 { font-family: 'Lora', serif; margin-bottom: 16px; color: #0d2b45; }
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+        }
+        @media(max-width: 480px) { .cal-grid { grid-template-columns: repeat(4,1fr); } }
+ 
+        .cal-day {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            border: 2px solid #dee2e6;
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #555;
+            user-select: none;
+        }
+        .cal-day:hover { border-color: #5dade2; background: #eaf6fd; transform: scale(1.05); }
+        .cal-day.done { background: #d4efdf; border-color: #27ae60; color: #1e8449; }
+        .cal-day.skipped { background: #fdecea; border-color: #e74c3c; color: #c0392b; }
+        .cal-day.today { border-color: #f0c040; box-shadow: 0 0 0 2px rgba(240,192,64,0.4); }
+        .cal-day.locked { opacity: 0.4; cursor: default; }
+        .cal-day.locked:hover { transform: none; border-color: #dee2e6; background: #f8f9fa; }
+        .cal-day .day-num { font-size: 0.9rem; line-height: 1; }
+        .cal-day .day-icon { font-size: 1rem; margin-top: 2px; }
+ 
+        /* Today panel */
+        .today-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+            margin-bottom: 20px;
+            border-left: 4px solid #5dade2;
+        }
+        .today-card h5 { font-family: 'Lora', serif; color: #0d2b45; margin-bottom: 6px; }
+        .today-card p { color: #666; font-size: 0.95rem; margin-bottom: 16px; }
+        .action-btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .btn-did-it {
+            background: #27ae60; color: white; border: none;
+            padding: 10px 24px; border-radius: 8px; font-weight: 600;
+            cursor: pointer; font-size: 0.95rem; transition: background .2s;
+        }
+        .btn-did-it:hover { background: #1e8449; }
+        .btn-skipped {
+            background: transparent; color: #888;
+            border: 1px solid #dee2e6; padding: 10px 20px;
+            border-radius: 8px; cursor: pointer; font-size: 0.95rem; transition: all .2s;
+        }
+        .btn-skipped:hover { border-color: #e74c3c; color: #e74c3c; }
+        .btn-undo {
+            background: transparent; color: #aaa;
+            border: 1px solid #eee; padding: 8px 16px;
+            border-radius: 8px; cursor: pointer; font-size: 0.85rem; transition: all .2s;
+        }
+        .btn-undo:hover { color: #555; border-color: #ccc; }
+        .btn-reset-sm {
+            margin-left: auto; background: transparent; color: #ccc;
+            border: 1px solid #eee; padding: 6px 14px;
+            border-radius: 6px; cursor: pointer; font-size: 0.8rem; transition: all .2s;
+        }
+        .btn-reset-sm:hover { color: #e74c3c; border-color: #e74c3c; }
+ 
+        /* Journal */
+        .journal-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+            margin-bottom: 20px;
+        }
+        .journal-card h5 { font-family: 'Lora', serif; color: #0d2b45; margin-bottom: 12px; }
+        .journal-card textarea {
+            width: 100%; border: 1px solid #dee2e6; border-radius: 8px;
+            padding: 12px; font-family: 'Open Sans', sans-serif; font-size: 0.93rem;
+            resize: vertical; min-height: 80px; color: #333;
+        }
+        .journal-card textarea:focus { outline: none; border-color: #5dade2; }
+        .btn-save-journal {
+            margin-top: 8px; background: #eaf6fd; color: #1a5276;
+            border: 1px solid #b8d9ef; padding: 7px 18px;
+            border-radius: 6px; cursor: pointer; font-size: 0.88rem; font-weight: 600; transition: background .2s;
+        }
+        .btn-save-journal:hover { background: #d0eaf5; }
+        .saved-msg { display: none; color: #27ae60; font-size: 0.85rem; margin-left: 10px; }
+ 
+        /* Quote */
+        .quote-card {
+            background: #0d2b45;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            border-left: 4px solid #5dade2;
+        }
+        .quote-card p { color: rgba(255,255,255,0.8); font-style: italic; font-size: 0.97rem; margin: 0; }
+ 
+        /* AI Coach */
+        .ai-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+            margin-bottom: 20px;
+            border-top: 3px solid #5dade2;
+        }
+        .ai-card h5 { font-family: 'Lora', serif; color: #0d2b45; margin-bottom: 12px; }
+        .ai-response { font-size: 0.95rem; color: #444; line-height: 1.65; min-height: 44px; }
+        .ai-loader {
+            display: inline-block; width: 16px; height: 16px;
+            border: 2px solid #dee2e6; border-top-color: #5dade2;
+            border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .btn-coach {
+            margin-top: 14px; background: #0d2b45; color: white;
+            border: none; padding: 10px 24px; border-radius: 8px;
+            cursor: pointer; font-size: 0.93rem; font-weight: 600; transition: background .2s;
+        }
+        .btn-coach:hover { background: #1a5276; }
+ 
+        /* Celebration */
+        .overlay { display: none; position: fixed; inset:0; background:rgba(0,0,0,0.45); z-index: 998; }
+        .overlay.show { display: block; }
+        .celebration {
+            display: none; position: fixed; top:50%; left:50%;
+            transform: translate(-50%,-50%);
+            background: white; border-radius: 16px; padding: 36px 44px;
+            text-align: center; z-index: 999; max-width: 340px; width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            animation: popIn 0.3s ease;
+        }
+        .celebration.show { display: block; }
+        @keyframes popIn { from { transform: translate(-50%,-50%) scale(0.85); opacity:0; } to { transform: translate(-50%,-50%) scale(1); opacity:1; } }
+        .celebration .cel-emoji { font-size: 2.8rem; margin-bottom: 10px; }
+        .celebration h4 { font-family: 'Lora', serif; color: #0d2b45; margin-bottom: 8px; }
+        .celebration p { color: #666; font-size: 0.95rem; margin-bottom: 20px; }
+        .celebration button {
+            background: #0d2b45; color: white; border: none;
+            padding: 10px 30px; border-radius: 8px; font-weight: 600;
+            cursor: pointer; font-size: 1rem;
+        }
+        .celebration button:hover { background: #1a5276; }
+    </style>
+</head>
+<body>
+ 
+    <!-- Navigation (matching theme style) -->
+    <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
+        <div class="container px-4 px-lg-5">
+            <a class="navbar-brand" href="index.html">Sam Frank</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto py-4 py-lg-0">
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="index.html">Home</a></li>
+                    
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="fromScratch.html">Cold Shower Book</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+ 
+    <!-- App Hero -->
+    <div class="app-hero">
+        <h1>❄ 30-Day Cold Shower Challenge</h1>
+        <p>Turn discomfort into discipline — one morning at a time.</p>
+    </div>
+ 
+    <div class="app-wrapper">
+ 
+        <!-- PROGRESS CARD -->
+        <div class="progress-card">
+            <h5>Your Progress</h5>
+            <div class="stats-row">
+                <div class="stat-chip">🔥 Streak <span id="streakVal">0</span></div>
+                <div class="stat-chip">✅ Completed <span id="doneVal">0</span></div>
+                <div class="stat-chip">❌ Skipped <span id="skipVal">0</span></div>
+                <div class="stat-chip">📅 Day <span id="dayVal">1</span> of 30</div>
+            </div>
+            <div class="custom-progress">
+                <div class="custom-progress-fill" id="progressFill" style="width:0%"></div>
+            </div>
+            <div class="progress-labels">
+                <span id="progressLabel">0 of 30 days completed</span>
+                <span id="progressPct">0%</span>
+            </div>
+        </div>
+ 
+        <!-- CALENDAR CARD -->
+        <div class="calendar-card">
+            <h5>Challenge Calendar</h5>
+            <div class="cal-grid" id="calGrid"></div>
+        </div>
+ 
+        <!-- TODAY CARD -->
+        <div class="today-card">
+            <h5 id="todayTitle">Day 1 — Let's Go</h5>
+            <p id="todayDesc">Ready to start? Log whether you took your cold shower today.</p>
+            <div class="action-btns">
+                <button class="btn-did-it" id="btnDone" onclick="logDay('done')">✅ I Did It!</button>
+                <button class="btn-skipped" id="btnSkip" onclick="logDay('skipped')">😓 Skipped</button>
+                <button class="btn-undo" id="btnUndo" onclick="undoDay()" style="display:none">↩ Undo</button>
+                <button class="btn-reset-sm" onclick="confirmReset()">Reset Challenge</button>
+            </div>
+        </div>
+ 
+        <!-- QUOTE CARD -->
+        <div class="quote-card">
+            <p id="dailyQuote">"The comfort zone is a beautiful place, but nothing ever grows there."</p>
+        </div>
+ 
+        <!-- JOURNAL CARD -->
+        <div class="journal-card">
+            <h5>📝 Today's Reflection</h5>
+            <textarea id="journalText" placeholder="How did it feel? What resistance did you push through? What did you notice?"></textarea>
+            <br>
+            <button class="btn-save-journal" onclick="saveJournal()">Save Reflection</button>
+            <span class="saved-msg" id="savedMsg">✓ Saved!</span>
+        </div>
+ 
+        <!-- AI COACH CARD -->
+        <div class="ai-card">
+            <h5>🤖 AI Discipline Coach</h5>
+            <div class="ai-response" id="aiResponse">
+                Press the button below for a personalized coaching message based on your progress.
+            </div>
+            <button class="btn-coach" onclick="getCoaching()">Get My Coaching Message</button>
+        </div>
+ 
+    </div><!-- end app-wrapper -->
+ 
+    <!-- Celebration Modal -->
+    <div class="overlay" id="overlay" onclick="closeCelebration()"></div>
+    <div class="celebration" id="celebration">
+        <div class="cel-emoji" id="celEmoji">🥶</div>
+        <h4 id="celTitle">Day Done!</h4>
+        <p id="celMsg">Keep the streak alive.</p>
+        <button onclick="closeCelebration()">Keep Going →</button>
+    </div>
+ 
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+ 
+    <script>
+        // ── DATA ───────────────────────────────────────────────────────
+        const QUOTES = [
+            '"The comfort zone is a beautiful place, but nothing ever grows there."',
+            '"Do the thing you fear most and the death of fear is certain." — Mark Twain',
+            '"Discipline is choosing between what you want now and what you want most."',
+            '"You don\'t rise to the level of your goals — you fall to the level of your systems."',
+            '"Hard choices, easy life. Easy choices, hard life." — Jerzy Gregorek',
+            '"The pain you feel today is the strength you feel tomorrow."',
+            '"Motivation gets you started. Discipline keeps you going."',
+            '"Cold showers don\'t build willpower — they reveal it was always there."',
+            '"Small disciplines repeated with consistency every day lead to great achievements gained slowly over time."',
+            '"We are what we repeatedly do. Excellence, then, is not an act, but a habit." — Aristotle',
+        ];
+ 
+        // ── STATE ──────────────────────────────────────────────────────
+        let state = loadState();
+ 
+        function loadState() {
+            try {
+                const s = localStorage.getItem('csChallenge26');
+                if (s) return JSON.parse(s);
+            } catch(e) {}
+            return {
+                startDate: new Date().toDateString(),
+                days: new Array(30).fill(null),
+                journals: new Array(30).fill(''),
+            };
+        }
+        function saveState() {
+            try { localStorage.setItem('csChallenge26', JSON.stringify(state)); } catch(e) {}
+        }
+ 
+        // ── HELPERS ────────────────────────────────────────────────────
+        function getActiveDay() {
+            const start = new Date(state.startDate);
+            const now = new Date();
+            const diff = Math.floor((now - start) / (1000*60*60*24));
+            return Math.max(0, Math.min(29, diff));
+        }
+ 
+        function getStreak() {
+            let s = 0;
+            const active = getActiveDay();
+            for (let i = active; i >= 0; i--) {
+                if (state.days[i] === 'done') s++;
+                else break;
+            }
+            return s;
+        }
+ 
+        // ── RENDER ─────────────────────────────────────────────────────
+        function render() {
+            const active = getActiveDay();
+            let doneCount = 0, skipCount = 0;
+ 
+            // Calendar
+            const grid = document.getElementById('calGrid');
+            grid.innerHTML = '';
+            for (let i = 0; i < 30; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'cal-day';
+                const s = state.days[i];
+ 
+                if (s === 'done')        { cell.classList.add('done'); doneCount++; }
+                else if (s === 'skipped'){ cell.classList.add('skipped'); skipCount++; }
+                else if (i > active)     { cell.classList.add('locked'); }
+                if (i === active)        { cell.classList.add('today'); }
+ 
+                const icon = s === 'done' ? '🥶' : s === 'skipped' ? '✗' : i === active ? '🚿' : i < active ? '·' : '🔒';
+ 
+                cell.innerHTML = `<span class="day-num">${i+1}</span><span class="day-icon">${icon}</span>`;
+ 
+                if (i <= active && !s) cell.onclick = () => logDay('done', i);
+                grid.appendChild(cell);
+            }
+ 
+            // Stats
+            const streak = getStreak();
+            document.getElementById('streakVal').textContent = streak;
+            document.getElementById('doneVal').textContent = doneCount;
+            document.getElementById('skipVal').textContent = skipCount;
+            document.getElementById('dayVal').textContent = active + 1;
+ 
+            const pct = Math.round((doneCount / 30) * 100);
+            document.getElementById('progressFill').style.width = pct + '%';
+            document.getElementById('progressPct').textContent = pct + '%';
+            document.getElementById('progressLabel').textContent = `${doneCount} of 30 days completed`;
+ 
+            // Today panel
+            const todayStatus = state.days[active];
+            document.getElementById('todayTitle').textContent = `Day ${active+1} of 30`;
+            document.getElementById('todayDesc').textContent =
+                todayStatus === 'done'    ? `✅ Cold shower logged for today. Respect — ${streak > 1 ? streak+'-day streak!' : 'keep it going!'}` :
+                todayStatus === 'skipped' ? `❌ Today is marked skipped. You can undo this below.` :
+                `Ready? Log whether you took your cold shower this morning.`;
+ 
+            document.getElementById('btnDone').style.display  = todayStatus ? 'none' : '';
+            document.getElementById('btnSkip').style.display  = todayStatus ? 'none' : '';
+            document.getElementById('btnUndo').style.display  = todayStatus ? '' : 'none';
+ 
+            // Quote
+            document.getElementById('dailyQuote').textContent = QUOTES[active % QUOTES.length];
+ 
+            // Journal
+            document.getElementById('journalText').value = state.journals[active] || '';
+        }
+ 
+        // ── ACTIONS ────────────────────────────────────────────────────
+        function logDay(status, index) {
+            const i = index !== undefined ? index : getActiveDay();
+            if (state.days[i]) return;
+            state.days[i] = status;
+            saveState();
+            render();
+            if (status === 'done') showCelebration(getStreak());
+        }
+ 
+        function undoDay() {
+            const i = getActiveDay();
+            state.days[i] = null;
+            saveState();
+            render();
+        }
+ 
+        function confirmReset() {
+            if (confirm('Reset your entire 30-day challenge? All progress will be lost.')) {
+                localStorage.removeItem('csChallenge26');
+                state = { startDate: new Date().toDateString(), days: new Array(30).fill(null), journals: new Array(30).fill('') };
+                saveState();
+                render();
+            }
+        }
+ 
+        function saveJournal() {
+            const i = getActiveDay();
+            state.journals[i] = document.getElementById('journalText').value;
+            saveState();
+            const el = document.getElementById('savedMsg');
+            el.style.display = 'inline';
+            setTimeout(() => el.style.display = 'none', 2200);
+        }
+ 
+        function showCelebration(streak) {
+            const emojis  = ['🥶','💪','🔥','🔥','🏆'];
+            const titles  = ['Day Done!','Crushing It!','On a Roll!','Iron Discipline!','UNSTOPPABLE!'];
+            const msgs    = [
+                'That handle was cold. You turned it anyway.',
+                `${streak} days straight. Discipline is becoming your identity.`,
+                `${streak}-day streak! Most people quit before now.`,
+                `${streak} days in. You\'re building the person you want to become.`,
+                `${streak}-DAY STREAK. The cold doesn\'t scare you anymore.`,
+            ];
+            const idx = Math.min(streak - 1, 4);
+            document.getElementById('celEmoji').textContent  = emojis[idx];
+            document.getElementById('celTitle').textContent  = titles[idx];
+            document.getElementById('celMsg').textContent    = msgs[idx];
+            document.getElementById('celebration').classList.add('show');
+            document.getElementById('overlay').classList.add('show');
+        }
+ 
+        function closeCelebration() {
+            document.getElementById('celebration').classList.remove('show');
+            document.getElementById('overlay').classList.remove('show');
+        }
+ 
+        // ── AI COACHING ────────────────────────────────────────────────
+        async function getCoaching() {
+            const active = getActiveDay();
+            const doneCount = state.days.filter(d => d === 'done').length;
+            const skipCount = state.days.filter(d => d === 'skipped').length;
+            const streak = getStreak();
+            const todayDone = state.days[active] === 'done';
+            const journal = state.journals[active] || '';
+ 
+            const btn = document.querySelector('.btn-coach');
+            const el  = document.getElementById('aiResponse');
+            btn.disabled = true;
+            el.innerHTML = '<span class="ai-loader"></span> Getting your personalized message...';
+ 
+            const prompt = `You are the AI discipline coach for "Secrets of a Cold Shower" — a book about building iron discipline through daily cold showers. Be direct, warm but challenging, and specific. Keep it to 2-3 sentences max.
+ 
+User data:
+- Challenge day: ${active + 1} of 30
+- Cold showers completed: ${doneCount}
+- Days skipped: ${skipCount}
+- Current streak: ${streak}
+- Today completed: ${todayDone ? 'YES ✅' : 'NOT YET'}
+${journal ? `- Today's reflection: "${journal}"` : ''}
+ 
+Give a short, personalized coaching message using their exact numbers. If they completed today, celebrate intensely. If not, challenge them with urgency.`;
+ 
+            try {
+                const res = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 1000,
+                        messages: [{ role: 'user', content: prompt }]
+                    })
+                });
+                const data = await res.json();
+                el.textContent = data.content?.map(b => b.text || '').join('') || fallbackMsg(streak, todayDone);
+            } catch(e) {
+                el.textContent = fallbackMsg(streak, todayDone);
+            }
+            btn.disabled = false;
+        }
+ 
+        function fallbackMsg(streak, done) {
+            if (done && streak >= 5) return `${streak} days straight — you've crossed the line from motivation into identity. This is who you are now.`;
+            if (done) return `Another one checked off. Each completed shower is evidence that you do hard things — don't break that evidence chain.`;
+            return `The handle is right there. Every day you skip is a vote against the person you're trying to become. Take the shower.`;
+        }
+ 
+        // ── INIT ───────────────────────────────────────────────────────
+        render();
+    </script>
+ 
+</body>
+</html>
